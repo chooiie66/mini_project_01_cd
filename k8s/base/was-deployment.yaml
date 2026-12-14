@@ -26,6 +26,8 @@ spec:
         app.kubernetes.io/part-of: ai-cp2-01
         app.kubernetes.io/component: backend
     spec:
+      # 인프라 화면용 HPA·파드 읽기 권한 (was-rbac.yaml)
+      serviceAccountName: was
       terminationGracePeriodSeconds: 30
       nodeSelector:
         node.kubernetes.io/instance-type: c5a.large
@@ -60,12 +62,13 @@ spec:
               value: Argo CD (GitOps)
             - name: PLATFORM_SYNC
               value: Auto Sync
-            - name: HPA_MIN
-              value: "1"
-            - name: HPA_MAX
-              value: "3"
-            - name: HPA_TARGET
-              value: "60"
+            # HPA 현재·최소·최대·CPU·목표는 쿠버네티스 API에서 직접 읽는다 (이 이름의 HPA)
+            - name: HPA_NAME
+              value: was
+            - name: K8S_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
           readinessProbe:
             httpGet:
               path: /health

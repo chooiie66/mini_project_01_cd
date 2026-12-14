@@ -7,6 +7,7 @@ resources:
   - ingress-class-params.yaml
   - ingress-class.yaml
   # WAS (detector)
+  - was-rbac.yaml
   - was-service.yaml
   - detector-service.yaml
   - was-deployment.yaml

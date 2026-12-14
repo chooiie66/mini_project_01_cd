@@ -1,0 +1,42 @@
+# detector(was)가 대시보드 "인프라 상태" 화면에 실제 HPA·파드 값을 보여 주기 위한 읽기 전용 권한
+# (detector/k8s_status.py가 Pod의 ServiceAccount 토큰으로 GET만 한다. 쓰기 권한 없음)
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: was
+  labels:
+    app.kubernetes.io/name: was
+    app.kubernetes.io/part-of: ai-cp2-01
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: was-infra-reader
+  labels:
+    app.kubernetes.io/name: was
+    app.kubernetes.io/part-of: ai-cp2-01
+rules:
+  - apiGroups: ["autoscaling"]
+    resources: ["horizontalpodautoscalers"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+  - apiGroups: ["metrics.k8s.io"]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: was-infra-reader
+  labels:
+    app.kubernetes.io/name: was
+    app.kubernetes.io/part-of: ai-cp2-01
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: was-infra-reader
+subjects:
+  - kind: ServiceAccount
+    name: was
