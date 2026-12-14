@@ -1,16 +1,16 @@
-# Argo CD 프로젝트: 이 저장소에서, ai-cp2-07 namespace로만 배포를 허용
+# Argo CD 프로젝트: 이 저장소에서, ai-cp2-01 namespace로만 배포를 허용
 # __REPO_URL__은 scripts/cd.py가 실제 주소로 바꿔서 적용한다
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
-  name: ai-cp2-07
+  name: ai-cp2-01
   namespace: argocd
 spec:
-  description: ai-cp2-07 EKS Auto Mode coin-alert (WEB/WAS/collector)
+  description: ai-cp2-01 EKS Auto Mode coin-alert (WEB/WAS/collector)
   sourceRepos:
     - "__REPO_URL__"
   destinations:
-    - namespace: ai-cp2-07
+    - namespace: ai-cp2-01
       server: https://kubernetes.default.svc
   clusterResourceWhitelist:
     - group: ""

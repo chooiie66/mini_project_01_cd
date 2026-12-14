@@ -47,7 +47,7 @@ INFRA = CI_ROOT / "terraform"                                  # terraform outpu
 DB_DIR = CI_ROOT / "db"                                        # schema.sql, seed.sql
 CD = ROOT
 OVERLAY = CD / "k8s" / "overlays" / "dev" / "kustomization.yaml"
-APP_NAMESPACE = "ai-cp2-07"
+APP_NAMESPACE = "ai-cp2-01"
 ARGOCD_VERSION = os.environ.get("ARGOCD_VERSION", "v3.4.6")
 IMAGE_KEYS = {"dashboard": "DASHBOARD_IMAGE", "detector": "DETECTOR_IMAGE", "collector": "COLLECTOR_IMAGE"}
 # CD 레포에 git origin이 아직 없을 때 쓰는 주소 (다르면 set CD_REPO_URL=...)
@@ -181,7 +181,7 @@ def cmd_rds_secret(_args) -> None:
     manifest = {
         "apiVersion": "v1", "kind": "Secret", "type": "Opaque",
         "metadata": {"name": "rds-secret", "namespace": APP_NAMESPACE,
-                     "labels": {"app.kubernetes.io/part-of": "ai-cp2-07"}},
+                     "labels": {"app.kubernetes.io/part-of": "ai-cp2-01"}},
         "stringData": values,
     }
     apply_yaml(json.dumps(manifest))
@@ -197,7 +197,7 @@ def cmd_dummy_token(_args) -> None:
     apply_yaml(json.dumps({
         "apiVersion": "v1", "kind": "Secret", "type": "Opaque",
         "metadata": {"name": "dummy-token", "namespace": APP_NAMESPACE,
-                     "labels": {"app.kubernetes.io/part-of": "ai-cp2-07"}},
+                     "labels": {"app.kubernetes.io/part-of": "ai-cp2-01"}},
         "stringData": {"DUMMY_TOKEN": token},
     }))
     # 이미 떠 있는 was가 있으면 새 토큰을 읽도록 재시작 (처음이면 아직 없어서 넘어감)
@@ -205,7 +205,7 @@ def cmd_dummy_token(_args) -> None:
     log(f"{APP_NAMESPACE}/dummy-token 생성. PC에서 live_dummy를 돌릴 때 이 값을 쓰세요 (채팅·파일에 적지 마세요):")
     print(f"  set DUMMY_TOKEN={token}")
     print(f"  python dummy\\live_dummy.py --api {alb_url() or 'http://<ALB 주소>'}")
-    log("다시 보려면: kubectl get secret dummy-token -n ai-cp2-07 -o jsonpath={.data.DUMMY_TOKEN} (base64)")
+    log("다시 보려면: kubectl get secret dummy-token -n ai-cp2-01 -o jsonpath={.data.DUMMY_TOKEN} (base64)")
 
 
 def cmd_init_db(args) -> None:
@@ -299,7 +299,7 @@ def cmd_daily_now(_args) -> None:
 def cmd_monitoring(_args) -> None:
     ensure_kubeconfig()
     apply_yaml(render(CD / "argocd" / "monitoring-application.yaml.tpl"))
-    log("ai-cp2-07-monitoring 등록 완료. Argo CD 화면(python scripts/cd.py argocd-ui)에서 SYNC를 눌러 설치하세요.")
+    log("ai-cp2-01-monitoring 등록 완료. Argo CD 화면(python scripts/cd.py argocd-ui)에서 SYNC를 눌러 설치하세요.")
 
 
 # ─────────────────────────────
@@ -372,10 +372,10 @@ def cmd_destroy(args) -> None:
     ensure_kubeconfig()
     if not args.yes and input("Argo CD와 앱(ALB 포함)을 지울까요? (yes 입력): ").strip() != "yes":
         sys.exit("[cd] 취소했어요.")
-    for app in ["ai-cp2-07-monitoring", "ai-cp2-07"]:
+    for app in ["ai-cp2-01-monitoring", "ai-cp2-01"]:
         kubectl("delete", "application", app, "-n", "argocd", "--ignore-not-found", "--wait=true",
                 "--timeout=15m", check=False)
-    kubectl("delete", "appproject", "ai-cp2-07", "-n", "argocd", "--ignore-not-found", check=False)
+    kubectl("delete", "appproject", "ai-cp2-01", "-n", "argocd", "--ignore-not-found", check=False)
     for ns in [APP_NAMESPACE, "monitoring", "argocd"]:
         kubectl("delete", "namespace", ns, "--ignore-not-found", "--wait=true", "--timeout=15m", check=False)
     log("Argo CD와 앱 정리 완료. AWS 인프라는 CI 레포에서 python scripts/infra.py destroy 로 지우세요.")

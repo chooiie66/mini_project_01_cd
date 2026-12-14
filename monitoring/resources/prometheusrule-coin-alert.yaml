@@ -4,40 +4,40 @@ kind: PrometheusRule
 metadata:
   name: coin-alert
   labels:
-    app.kubernetes.io/part-of: ai-cp2-07
+    app.kubernetes.io/part-of: ai-cp2-01
 spec:
   groups:
     - name: coin-alert.workloads
       rules:
         - alert: WasNotAvailable
-          expr: kube_deployment_status_replicas_available{namespace="ai-cp2-07", deployment="was"} < 1
+          expr: kube_deployment_status_replicas_available{namespace="ai-cp2-01", deployment="was"} < 1
           for: 2m
           labels:
             severity: critical
           annotations:
             summary: "WAS(detector) 사용 가능한 Pod가 없음"
         - alert: WebNotAvailable
-          expr: kube_deployment_status_replicas_available{namespace="ai-cp2-07", deployment="web"} < 1
+          expr: kube_deployment_status_replicas_available{namespace="ai-cp2-01", deployment="web"} < 1
           for: 2m
           labels:
             severity: critical
           annotations:
             summary: "WEB(dashboard) 사용 가능한 Pod가 없음"
         - alert: HpaAtMaxReplicas
-          expr: kube_horizontalpodautoscaler_status_current_replicas{namespace="ai-cp2-07"} >= kube_horizontalpodautoscaler_spec_max_replicas{namespace="ai-cp2-07"}
+          expr: kube_horizontalpodautoscaler_status_current_replicas{namespace="ai-cp2-01"} >= kube_horizontalpodautoscaler_spec_max_replicas{namespace="ai-cp2-01"}
           for: 5m
           labels:
             severity: warning
           annotations:
             summary: "{{ $labels.horizontalpodautoscaler }} HPA가 5분째 최대 개수(3)"
         - alert: PodRestarting
-          expr: increase(kube_pod_container_status_restarts_total{namespace="ai-cp2-07"}[10m]) > 3
+          expr: increase(kube_pod_container_status_restarts_total{namespace="ai-cp2-01"}[10m]) > 3
           labels:
             severity: warning
           annotations:
             summary: "{{ $labels.pod }} 10분 동안 재시작 3번 넘음"
         - alert: CollectorJobFailed
-          expr: increase(kube_job_status_failed{namespace="ai-cp2-07", job_name=~"collector-.*"}[10m]) > 0
+          expr: increase(kube_job_status_failed{namespace="ai-cp2-01", job_name=~"collector-.*"}[10m]) > 0
           labels:
             severity: warning
           annotations:

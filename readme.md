@@ -15,7 +15,7 @@ mini_project_01_cd (이 레포)   k8s/overlays/dev 태그 바뀜 → Argo CD 감
 ## 구조
 | 폴더 | 내용 | 수업 레포 |
 |---|---|---|
-| `k8s/base/` | namespace `ai-cp2-07`, IngressClass(ALB), Ingress(`/`), web(dashboard)·was(detector) Deployment/Service/HPA(CPU 60%, 1~3개)/PDB, `detector` Service, collector Deployment 1개(1초 실시간) | `k8s/base/` |
+| `k8s/base/` | namespace `ai-cp2-01`, IngressClass(ALB), Ingress(`/`), web(dashboard)·was(detector) Deployment/Service/HPA(CPU 60%, 1~3개)/PDB, `detector` Service, collector Deployment 1개(1초 실시간) | `k8s/base/` |
 | `k8s/overlays/dev/` | 이미지 주소·태그 (CI가 자동 갱신) | 같음 |
 | `argocd/` | AppProject, Application(Auto Sync), 모니터링 Application(수동 Sync) 템플릿 | 같음 |
 | `monitoring/` | kube-prometheus-stack 87.0.1 값, ServiceMonitor, 알림 규칙, Grafana 대시보드 | tpl이 가리키던 폴더 (수업 레포엔 없었음) |

@@ -4,7 +4,7 @@ metadata:
   name: web
   labels:
     app.kubernetes.io/name: web
-    app.kubernetes.io/part-of: ai-cp2-07
+    app.kubernetes.io/part-of: ai-cp2-01
 spec:
   # Replica 1개일 때도 노드 정리·교체를 막지 않도록 1개까지 중단 허용
   maxUnavailable: 1

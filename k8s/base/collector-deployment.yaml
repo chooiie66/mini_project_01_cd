@@ -11,7 +11,7 @@ metadata:
     argocd.argoproj.io/sync-wave: "1"
   labels:
     app.kubernetes.io/name: collector
-    app.kubernetes.io/part-of: ai-cp2-07
+    app.kubernetes.io/part-of: ai-cp2-01
     app.kubernetes.io/component: collector
 spec:
   replicas: 1
@@ -24,7 +24,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: collector
-        app.kubernetes.io/part-of: ai-cp2-07
+        app.kubernetes.io/part-of: ai-cp2-01
         app.kubernetes.io/component: collector
     spec:
       terminationGracePeriodSeconds: 10

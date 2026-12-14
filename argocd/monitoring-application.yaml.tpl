@@ -3,7 +3,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ai-cp2-07-monitoring
+  name: ai-cp2-01-monitoring
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io

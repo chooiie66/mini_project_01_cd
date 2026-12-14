@@ -1,7 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-namespace: ai-cp2-07
+namespace: ai-cp2-01
 
 # Replica, HPA, PDB, NodePool 설정은 ../../base의 저비용 구성을 그대로 쓴다.
 resources:
@@ -16,11 +16,11 @@ labels:
 #   이후: CI 레포(mini_project_01)의 GitHub Actions(ci.yml update-cd)가 PAT로 커밋 SHA 12자리 태그를 커밋 → Argo CD가 감지해 배포
 images:
   - name: DASHBOARD_IMAGE
-    newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-07-eks-auto-dev-ct/dashboard
+    newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/dashboard
     newTag: dev-latest
   - name: DETECTOR_IMAGE
-    newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-07-eks-auto-dev-ct/detector
+    newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/detector
     newTag: dev-latest
   - name: COLLECTOR_IMAGE
-    newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-07-eks-auto-dev-ct/collector
+    newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/collector
     newTag: dev-latest
