@@ -1,0 +1,20 @@
+# dashboard/nginx.conf가 /api/를 http://detector:8000 으로 넘기므로 같은 이름의 Service가 필요하다.
+# was-service와 같은 Pod(was)를 가리키는 별칭이다. (nginx는 시작할 때 이 이름을 찾으므로 web보다 먼저 생성)
+apiVersion: v1
+kind: Service
+metadata:
+  name: detector
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+  labels:
+    app.kubernetes.io/name: was
+    app.kubernetes.io/part-of: ai-cp2-07
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: was
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      protocol: TCP

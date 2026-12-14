@@ -1,0 +1,75 @@
+# CD 매니페스트 검사: Kustomize로 렌더링이 되는지, Git에 DB 비밀번호가 들어가지 않았는지
+# 실제 배포는 Argo CD가 한다
+name: CD Manifest Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "k8s/**"
+      - "argocd/**"
+      - "monitoring/**"
+      - "scripts/**"
+      - ".github/workflows/validate.yml"
+  push:
+    branches: [main]
+    paths:
+      - "k8s/**"
+      - "argocd/**"
+      - "monitoring/**"
+      - "scripts/**"
+      - ".github/workflows/validate.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: cd-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Kustomize
+        env:
+          KUSTOMIZE_VERSION: v5.8.1
+        run: |
+          set -euo pipefail
+          curl -fsSL \
+            "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/${KUSTOMIZE_VERSION}/kustomize_${KUSTOMIZE_VERSION}_linux_amd64.tar.gz" \
+            -o /tmp/kustomize.tar.gz
+          tar -xzf /tmp/kustomize.tar.gz -C /tmp
+          sudo install -m 0755 /tmp/kustomize /usr/local/bin/kustomize
+
+      - name: Build manifests
+        run: |
+          set -euo pipefail
+          kustomize build k8s/overlays/dev > /tmp/app.yaml
+          kustomize build monitoring/resources > /tmp/monitoring.yaml
+          test -s /tmp/app.yaml && test -s /tmp/monitoring.yaml
+
+      - name: Report image placeholders
+        run: |
+          if grep -n 'CHANGE_ME' k8s/overlays/dev/kustomization.yaml; then
+            echo "[WARN] 이미지 주소가 아직 CHANGE_ME입니다. python scripts/cd.py images 후 commit 하세요."
+          fi
+
+      - name: Prevent database secrets in Git
+        run: |
+          set -euo pipefail
+          if grep -R -nE 'DB_PASSWORD:[[:space:]]*[^[:space:]]|password:[[:space:]]*[^[:space:]]' k8s argocd monitoring; then
+            echo "[ERROR] 비밀번호로 보이는 값이 Git 매니페스트에 있습니다." >&2
+            exit 1
+          fi
+
+      - name: Write summary
+        run: |
+          {
+            echo "## CD 매니페스트 검사 완료"
+            echo "- app: \`$(grep -c '^kind:' /tmp/app.yaml)\` 리소스"
+            echo "- monitoring: \`$(grep -c '^kind:' /tmp/monitoring.yaml)\` 리소스"
+          } >> "$GITHUB_STEP_SUMMARY"

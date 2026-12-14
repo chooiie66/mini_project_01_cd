@@ -1,0 +1,91 @@
+# WAS = detector (FastAPI: 거래 접수·차단 판정·대시보드 API), 이미지는 ECR detector
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: was
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  labels:
+    app.kubernetes.io/name: was
+    app.kubernetes.io/part-of: ai-cp2-07
+    app.kubernetes.io/component: backend
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: was
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: was
+        app.kubernetes.io/part-of: ai-cp2-07
+        app.kubernetes.io/component: backend
+    spec:
+      terminationGracePeriodSeconds: 30
+      nodeSelector:
+        node.kubernetes.io/instance-type: c5a.large
+      containers:
+        - name: was
+          image: DETECTOR_IMAGE
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          # DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD (scripts/cd.py rds-secret이 Secrets Manager에서 만듦)
+          envFrom:
+            - secretRef:
+                name: rds-secret
+          env:
+            - name: TZ
+              value: Asia/Seoul
+            # PC 더미 생성기가 POST /api/dummy/*에 붙이는 X-Dummy-Token과 비교하는 값
+            # (scripts/cd.py dummy-token이 Secret dummy-token을 만듦. Git에는 값이 없음)
+            - name: DUMMY_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: dummy-token
+                  key: DUMMY_TOKEN
+            # 대시보드 "인프라 상태" 화면에 보일 값 (detector/dashboard.py가 읽음)
+            - name: PLATFORM_REGION
+              value: ap-southeast-2 (시드니)
+            - name: PLATFORM_CLUSTER
+              value: ai-cp2-07-eks-auto-dev-ct
+            - name: PLATFORM_DEPLOY
+              value: Argo CD (GitOps)
+            - name: PLATFORM_SYNC
+              value: Auto Sync
+            - name: HPA_MIN
+              value: "1"
+            - name: HPA_MAX
+              value: "3"
+            - name: HPA_TARGET
+              value: "60"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+# 스크립트가 만드는 임시 렌더링 결과
+rendered-*.yaml
+argocd/*.generated.yaml

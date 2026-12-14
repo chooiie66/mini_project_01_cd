@@ -1,0 +1,10 @@
+# 워크플로에서 쓰는 GitHub Actions 버전이 새로 나오면 갱신 PR을 만들어 준다 (주 1회)
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - ci

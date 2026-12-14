@@ -1,0 +1,70 @@
+# kube-prometheus-stack 87.0.1 값 (저비용 실습용)
+#   - Prometheus 3일 보관, 임시 스토리지(emptyDir) → Pod가 지워지면 데이터도 사라짐
+#   - Grafana는 ClusterIP → scripts/cd.py grafana 로 localhost:3000 port-forward
+#   - EKS가 관리하는 컨트롤 플레인(etcd, scheduler 등)은 수집 대상에서 뺀다
+
+# EKS 관리형이라 직접 수집할 수 없는 대상
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+prometheus:
+  prometheusSpec:
+    retention: 3d
+    scrapeInterval: 15s
+    # 이 저장소의 ServiceMonitor / PrometheusRule도 라벨 없이 찾게 한다
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        cpu: 100m
+        memory: 512Mi
+      limits:
+        memory: 1Gi
+
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        memory: 128Mi
+
+grafana:
+  service:
+    type: ClusterIP
+  persistence:
+    enabled: false
+  # monitoring/resources의 대시보드 ConfigMap(라벨 grafana_dashboard: "1")을 자동으로 불러온다
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+      searchNamespace: ALL
+  defaultDashboardsTimezone: Asia/Seoul
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 64Mi
+
+prometheus-node-exporter:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi

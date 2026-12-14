@@ -1,0 +1,20 @@
+# WAS(detector)의 /metrics를 15초마다 수집
+# ※ detector에 /metrics 엔드포인트가 아직 없다. 추가 전까지 이 대상은 Prometheus에서 DOWN으로 보인다.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: was
+  labels:
+    app.kubernetes.io/part-of: ai-cp2-07
+spec:
+  namespaceSelector:
+    matchNames:
+      - ai-cp2-07
+  selector:
+    matchLabels:
+      monitoring: enabled
+      app.kubernetes.io/name: was
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: was-service
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+  labels:
+    # Prometheus ServiceMonitor가 이 라벨로 WAS를 고른다
+    monitoring: enabled
+    app.kubernetes.io/name: was
+    app.kubernetes.io/part-of: ai-cp2-07
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: was
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      protocol: TCP

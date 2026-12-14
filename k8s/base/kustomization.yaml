@@ -1,0 +1,23 @@
+# 이 프로젝트의 쿠버네티스 리소스 목록 (Argo CD는 overlays/dev를 읽고, dev가 이 base를 가져온다)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - ingress-class-params.yaml
+  - ingress-class.yaml
+  # WAS (detector)
+  - was-service.yaml
+  - detector-service.yaml
+  - was-deployment.yaml
+  - was-hpa.yaml
+  - was-pdb.yaml
+  # WEB (dashboard)
+  - web-service.yaml
+  - web-deployment.yaml
+  - web-hpa.yaml
+  - web-pdb.yaml
+  # 수집기 (collector, 1초 실시간 loop)
+  - collector-deployment.yaml
+  # ALB
+  - ingress.yaml
