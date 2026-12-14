@@ -16,11 +16,11 @@ labels:
 #   이후: CI 레포(mini_project_01)의 GitHub Actions(ci.yml update-cd)가 PAT로 커밋 SHA 12자리 태그를 커밋 → Argo CD가 감지해 배포
 images:
   - name: DASHBOARD_IMAGE
-    newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-07-eks-auto-dev-ct/dashboard
+    newName: 827913617635.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-07-eks-auto-dev-ct/dashboard
     newTag: dev-latest
   - name: DETECTOR_IMAGE
-    newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-07-eks-auto-dev-ct/detector
+    newName: 827913617635.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-07-eks-auto-dev-ct/detector
     newTag: dev-latest
   - name: COLLECTOR_IMAGE
-    newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-07-eks-auto-dev-ct/collector
+    newName: 827913617635.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-07-eks-auto-dev-ct/collector
     newTag: dev-latest
