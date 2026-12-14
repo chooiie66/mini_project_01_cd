@@ -15,17 +15,6 @@ labels:
 #   처음: python scripts/cd.py images  → terraform output의 ECR 주소 + dev-latest 로 채움
 #   이후: CI 레포(mini_project_01)의 GitHub Actions(ci.yml update-cd)가 PAT로 커밋 SHA 12자리 태그를 커밋 → Argo CD가 감지해 배포
 images:
-<<<<<<< HEAD
-  - name: DASHBOARD_IMAGE
-    newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/dashboard
-    newTag: dev-latest
-  - name: DETECTOR_IMAGE
-    newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/detector
-    newTag: dev-latest
-  - name: COLLECTOR_IMAGE
-    newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/collector
-    newTag: dev-latest
-=======
 - name: COLLECTOR_IMAGE
   newName: 827913617635.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/collector
   newTag: c2159a10d13e
@@ -35,4 +24,3 @@ images:
 - name: DETECTOR_IMAGE
   newName: 827913617635.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/detector
   newTag: c2159a10d13e
->>>>>>> df63958d4de191f972f67858de0db3a4d087da0d
