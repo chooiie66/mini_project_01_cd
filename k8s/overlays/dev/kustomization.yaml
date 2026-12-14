@@ -5,16 +5,17 @@ namespace: ai-cp2-01
 
 # Replica, HPA, PDB, NodePool 설정은 ../../base의 저비용 구성을 그대로 쓴다.
 resources:
-  - ../../base
+- ../../base
 
 labels:
-  - pairs:
-      environment: dev
+- pairs:
+    environment: dev
 
 # 이미지 주소·태그
 #   처음: python scripts/cd.py images  → terraform output의 ECR 주소 + dev-latest 로 채움
 #   이후: CI 레포(mini_project_01)의 GitHub Actions(ci.yml update-cd)가 PAT로 커밋 SHA 12자리 태그를 커밋 → Argo CD가 감지해 배포
 images:
+<<<<<<< HEAD
   - name: DASHBOARD_IMAGE
     newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/dashboard
     newTag: dev-latest
@@ -24,3 +25,14 @@ images:
   - name: COLLECTOR_IMAGE
     newName: CHANGE_ME.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/collector
     newTag: dev-latest
+=======
+- name: COLLECTOR_IMAGE
+  newName: 827913617635.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/collector
+  newTag: c2159a10d13e
+- name: DASHBOARD_IMAGE
+  newName: 827913617635.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/dashboard
+  newTag: c2159a10d13e
+- name: DETECTOR_IMAGE
+  newName: 827913617635.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/detector
+  newTag: c2159a10d13e
+>>>>>>> df63958d4de191f972f67858de0db3a4d087da0d
