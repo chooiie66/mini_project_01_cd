@@ -17,10 +17,10 @@ labels:
 images:
 - name: COLLECTOR_IMAGE
   newName: 827913617635.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/collector
-  newTag: 4d636b9c9f07
+  newTag: 0c219880288b
 - name: DASHBOARD_IMAGE
   newName: 827913617635.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/dashboard
-  newTag: 4d636b9c9f07
+  newTag: 0c219880288b
 - name: DETECTOR_IMAGE
   newName: 827913617635.dkr.ecr.ap-southeast-2.amazonaws.com/ai-cp2-01-eks-auto-dev-ct/detector
-  newTag: 4d636b9c9f07
+  newTag: 0c219880288b
