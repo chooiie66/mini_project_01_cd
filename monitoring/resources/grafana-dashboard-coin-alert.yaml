@@ -5,11 +5,11 @@ metadata:
   name: grafana-dashboard-coin-alert
   labels:
     grafana_dashboard: "1"
-    app.kubernetes.io/part-of: ai-cp2-01
+    app.kubernetes.io/part-of: ai-cp2-07
 data:
   coin-alert.json: |
     {
-      "title": "coin-alert (ai-cp2-01)",
+      "title": "coin-alert (ai-cp2-07)",
       "uid": "coin-alert",
       "timezone": "Asia/Seoul",
       "schemaVersion": 39,
@@ -19,7 +19,7 @@ data:
         "to": "now"
       },
       "tags": [
-        "ai-cp2-01"
+        "ai-cp2-07"
       ],
       "panels": [
         {
@@ -45,7 +45,7 @@ data:
           "targets": [
             {
               "refId": "A",
-              "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=\"ai-cp2-01\", container!=\"\"}[2m]))",
+              "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=\"ai-cp2-07\", container!=\"\"}[2m]))",
               "legendFormat": "{{pod}}"
             }
           ]
@@ -73,12 +73,12 @@ data:
           "targets": [
             {
               "refId": "A",
-              "expr": "kube_horizontalpodautoscaler_status_current_replicas{namespace=\"ai-cp2-01\"}",
+              "expr": "kube_horizontalpodautoscaler_status_current_replicas{namespace=\"ai-cp2-07\"}",
               "legendFormat": "{{horizontalpodautoscaler}} 현재"
             },
             {
               "refId": "B",
-              "expr": "kube_horizontalpodautoscaler_status_desired_replicas{namespace=\"ai-cp2-01\"}",
+              "expr": "kube_horizontalpodautoscaler_status_desired_replicas{namespace=\"ai-cp2-07\"}",
               "legendFormat": "{{horizontalpodautoscaler}} 목표"
             }
           ]
@@ -106,7 +106,7 @@ data:
           "targets": [
             {
               "refId": "A",
-              "expr": "sum by (pod) (container_memory_working_set_bytes{namespace=\"ai-cp2-01\", container!=\"\"})",
+              "expr": "sum by (pod) (container_memory_working_set_bytes{namespace=\"ai-cp2-07\", container!=\"\"})",
               "legendFormat": "{{pod}}"
             }
           ]
@@ -162,12 +162,12 @@ data:
           "targets": [
             {
               "refId": "A",
-              "expr": "sum(increase(kube_job_status_succeeded{namespace=\"ai-cp2-01\", job_name=~\"collector-.*\"}[10m]))",
+              "expr": "sum(increase(kube_job_status_succeeded{namespace=\"ai-cp2-07\", job_name=~\"collector-.*\"}[10m]))",
               "legendFormat": "성공"
             },
             {
               "refId": "B",
-              "expr": "sum(increase(kube_job_status_failed{namespace=\"ai-cp2-01\", job_name=~\"collector-.*\"}[10m]))",
+              "expr": "sum(increase(kube_job_status_failed{namespace=\"ai-cp2-07\", job_name=~\"collector-.*\"}[10m]))",
               "legendFormat": "실패"
             }
           ]
@@ -195,7 +195,7 @@ data:
           "targets": [
             {
               "refId": "A",
-              "expr": "sum by (pod) (kube_pod_container_status_restarts_total{namespace=\"ai-cp2-01\"})",
+              "expr": "sum by (pod) (kube_pod_container_status_restarts_total{namespace=\"ai-cp2-07\"})",
               "legendFormat": "{{pod}}"
             }
           ]

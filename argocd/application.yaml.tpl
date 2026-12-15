@@ -2,19 +2,19 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ai-cp2-01
+  name: ai-cp2-07
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
-  project: ai-cp2-01
+  project: ai-cp2-07
   source:
     repoURL: "__REPO_URL__"
     targetRevision: "__BRANCH__"
     path: k8s/overlays/dev
   destination:
     server: https://kubernetes.default.svc
-    namespace: ai-cp2-01
+    namespace: ai-cp2-07
   syncPolicy:
     automated:
       enabled: true
