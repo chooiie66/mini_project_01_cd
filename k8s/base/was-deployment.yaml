@@ -85,10 +85,10 @@ spec:
             periodSeconds: 20
             timeoutSeconds: 3
             failureThreshold: 3
-          # HPA 목표 60%는 이 request 기준. 100m이면 파드 시작·대시보드 1초 갱신만으로 60m을 넘어 늘어나서 250m으로 올림
+          # HPA 목표 60%는 이 request 기준 (60m). detector가 DB 연결을 재사용해서(CI 8ff07ba) 평소 약 20m
           resources:
             requests:
-              cpu: 250m
+              cpu: 100m
               memory: 128Mi
             limits:
               cpu: 500m
